@@ -1,0 +1,45 @@
+apiVersion: v1
+data:
+  config.ini: |
+    [ndbd default]
+    NoOfReplicas=2
+    DataMemory=64M
+    SharedGlobalMemory=16M
+    DiskPageBufferMemory=8M
+    RedoBuffer=8M
+    MaxNoOfConcurrentOperations=1000
+    MaxNoOfConcurrentTransactions=256
+    MaxNoOfAttributes=100
+    MaxNoOfTables=20
+
+    [ndb_mgmd]
+    NodeId=1
+    HostName=ndb-mgmd-0.ndb-mgmd.paper5.svc.cluster.local
+    DataDir=/var/lib/mysql-cluster
+    PortNumber=1186
+
+    [ndbd]
+    NodeId=2
+    HostName=ndb-data-0.ndb-data.paper5.svc.cluster.local
+    DataDir=/var/lib/mysql-cluster
+
+    [ndbd]
+    NodeId=3
+    HostName=ndb-data-1.ndb-data.paper5.svc.cluster.local
+    DataDir=/var/lib/mysql-cluster
+
+    [mysqld]
+    NodeId=4
+
+    [mysqld]
+    NodeId=5
+kind: ConfigMap
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","data":{"config.ini":"[ndbd default]\nNoOfReplicas=2\nDataMemory=64M\nSharedGlobalMemory=16M\nDiskPageBufferMemory=8M\nRedoBuffer=8M\nMaxNoOfConcurrentOperations=1000\nMaxNoOfConcurrentTransactions=256\nMaxNoOfAttributes=100\nMaxNoOfTables=20\n\n[ndb_mgmd]\nNodeId=1\nHostName=ndb-mgmd-0.ndb-mgmd.paper5.svc.cluster.local\nDataDir=/var/lib/mysql-cluster\nPortNumber=1186\n\n[ndbd]\nNodeId=2\nHostName=ndb-data-0.ndb-data.paper5.svc.cluster.local\nDataDir=/var/lib/mysql-cluster\n\n[ndbd]\nNodeId=3\nHostName=ndb-data-1.ndb-data.paper5.svc.cluster.local\nDataDir=/var/lib/mysql-cluster\n\n[mysqld]\nNodeId=4\n\n[mysqld]\nNodeId=5\n"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"ndb-config","namespace":"paper5"}}
+  creationTimestamp: "2026-04-17T21:31:06Z"
+  name: ndb-config
+  namespace: paper5
+  resourceVersion: "865"
+  uid: 81f2321b-c3ff-4f6b-a082-20199f43c597

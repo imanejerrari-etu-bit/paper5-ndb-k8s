@@ -1,0 +1,256 @@
+{
+  "results": [
+    {
+      "test_id": 1,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 2,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 3,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 4,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 5,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 6,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 7,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 8,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 9,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 10,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 11,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 12,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 13,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 14,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 15,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 16,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 17,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 18,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 19,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 20,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 21,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 22,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 23,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 24,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 25,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 26,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 27,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 28,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 29,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 30,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    }
+  ],
+  "stats": {
+    "n": 30,
+    "mean": 0.0,
+    "stdev": 0.0,
+    "cv_pct": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "zeros": 30,
+    "zero_pct": 100.0,
+    "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

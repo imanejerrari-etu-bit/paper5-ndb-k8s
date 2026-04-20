@@ -1,0 +1,97 @@
+{
+  "results": [
+    {
+      "test_id": 1,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 2,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 3,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 4,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 5,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 6,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 7,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 8,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 9,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    },
+    {
+      "test_id": 10,
+      "written": 500,
+      "persisted": 500,
+      "lost": 0,
+      "rpo_pct": 0.0
+    }
+  ],
+  "stats": {
+    "n": 10,
+    "mean": 0.0,
+    "stdev": 0.0,
+    "cv_pct": 0,
+    "ci_low": 0.0,
+    "ci_high": 0.0,
+    "sw_W": 1.0,
+    "sw_p": 0.0,
+    "normal": null,
+    "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "1": [
+    {
+      "n_clients": 1,
+      "total_writes": 1000,
+      "elapsed": 5.3718,
+      "total_wps": 186.16,
+      "errors": 0
+    },
+    {
+      "n_clients": 1,
+      "total_writes": 1000,
+      "elapsed": 5.6517,
+      "total_wps": 176.94,
+      "errors": 0
+    },
+    {
+      "n_clients": 1,
+      "total_writes": 1000,
+      "elapsed": 5.569,
+      "total_wps": 179.57,
+      "errors": 0
+    }
+  ],
+  "5": [
+    {
+      "n_clients": 5,
+      "total_writes": 5000,
+      "elapsed": 11.4904,
+      "total_wps": 435.15,
+      "errors": 0
+    },
+    {
+      "n_clients": 5,
+      "total_writes": 5000,
+      "elapsed": 12.2398,
+      "total_wps": 408.5,
+      "errors": 0
+    },
+    {
+      "n_clients": 5,
+      "total_writes": 5000,
+      "elapsed": 10.7583,
+      "total_wps": 464.76,
+      "errors": 0
+    }
+  ],
+  "10": [
+    {
+      "n_clients": 10,
+      "total_writes": 10000,
+      "elapsed": 18.8616,
+      "total_wps": 530.18,
+      "errors": 0
+    },
+    {
+      "n_clients": 10,
+      "total_writes": 10000,
+      "elapsed": 18.1002,
+      "total_wps": 552.48,
+      "errors": 0
+    },
+    {
+      "n_clients": 10,
+      "total_writes": 10000,
+      "elapsed": 17.3141,
+      "total_wps": 577.56,
+      "errors": 0
+    }
+  ],
+  "20": [
+    {
+      "n_clients": 20,
+      "total_writes": 20000,
+      "elapsed": 28.6342,
+      "total_wps": 698.46,
+      "errors": 0
+    },
+    {
+      "n_clients": 20,
+      "total_writes": 20000,
+      "elapsed": 28.9631,
+      "total_wps": 690.53,
+      "errors": 0
+    },
+    {
+      "n_clients": 20,
+      "total_writes": 20000,
+      "elapsed": 29.4596,
+      "total_wps": 678.9,
+      "errors": 0
+    }
+  ],
+  "50": [
+    {
+      "n_clients": 50,
+      "total_writes": 50000,
+      "elapsed": 66.1368,
+      "total_wps": 756.01,
+      "errors": 0
+    },
+    {
+      "n_clients": 50,
+      "total_writes": 50000,
+      "elapsed": 64.7672,
+      "total_wps": 772.0,
+      "errors": 0
+    },
+    {
+      "n_clients": 50,
+      "total_writes": 50000,
+      "elapsed": 64.9938,
+      "total_wps": 769.3,
+      "errors": 0
+    }
+  ]
+}

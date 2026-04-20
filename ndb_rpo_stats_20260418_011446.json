@@ -1,0 +1,26 @@
+[
+  {
+    "test_id": 1,
+    "written": 500,
+    "persisted": 500,
+    "lost": 0,
+    "rpo_pct": 0.0,
+    "t_delete": 1776471228.81
+  },
+  {
+    "test_id": 2,
+    "written": 500,
+    "persisted": 500,
+    "lost": 0,
+    "rpo_pct": 0.0,
+    "t_delete": 1776471253.0
+  },
+  {
+    "test_id": 3,
+    "written": 500,
+    "persisted": 500,
+    "lost": 0,
+    "rpo_pct": 0.0,
+    "t_delete": 1776471277.68
+  }
+]

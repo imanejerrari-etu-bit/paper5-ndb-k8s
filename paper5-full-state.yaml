@@ -1,0 +1,1039 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-04-17T22:38:03Z"
+    generateName: ndb-data-
+    labels:
+      app: ndb-data
+      controller-revision-hash: ndb-data-86bdf68c56
+      statefulset.kubernetes.io/pod-name: ndb-data-0
+    name: ndb-data-0
+    namespace: paper5
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: StatefulSet
+      name: ndb-data
+      uid: 5fef8426-7769-4468-af0f-bf679c16d740
+    resourceVersion: "7805"
+    uid: a6bc0378-1fac-4ade-b306-1654ffa0ac53
+  spec:
+    containers:
+    - command:
+      - ndbd
+      - --ndb-connectstring=ndb-mgmd-0.ndb-mgmd.paper5.svc.cluster.local:1186
+      - --nodaemon
+      - --ndb-nodeid=0
+      image: mysql/mysql-cluster:8.0
+      imagePullPolicy: IfNotPresent
+      name: ndb-data
+      resources:
+        limits:
+          cpu: 500m
+          memory: 900Mi
+        requests:
+          cpu: 250m
+          memory: 600Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/lib/mysql-cluster
+        name: data-storage
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-skwm9
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostname: ndb-data-0
+    nodeName: iaha-ndb-worker2
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    subdomain: ndb-data
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: data-storage
+      persistentVolumeClaim:
+        claimName: data-storage-ndb-data-0
+    - name: kube-api-access-skwm9
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-04-17T22:38:08Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-04-17T22:38:11Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-04-17T22:38:11Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-04-17T22:38:08Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://c5309f1c030b8160d74be6236bdbb9b4d56a13e5600c8f1675c467e072ec720c
+      image: docker.io/mysql/mysql-cluster:8.0
+      imageID: docker.io/library/import-2026-04-17@sha256:dd36f6237384ea8e6aee9e386043f9205b5487b574a2580d59a955e4cae84f9d
+      lastState: {}
+      name: ndb-data
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-04-17T22:38:10Z"
+    hostIP: 172.18.0.4
+    phase: Running
+    podIP: 10.244.2.6
+    podIPs:
+    - ip: 10.244.2.6
+    qosClass: Burstable
+    startTime: "2026-04-17T22:38:08Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-04-17T22:38:11Z"
+    generateName: ndb-data-
+    labels:
+      app: ndb-data
+      controller-revision-hash: ndb-data-86bdf68c56
+      statefulset.kubernetes.io/pod-name: ndb-data-1
+    name: ndb-data-1
+    namespace: paper5
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: StatefulSet
+      name: ndb-data
+      uid: 5fef8426-7769-4468-af0f-bf679c16d740
+    resourceVersion: "7866"
+    uid: 1ee2dc7b-b36f-4954-94b7-a135c04559a8
+  spec:
+    containers:
+    - command:
+      - ndbd
+      - --ndb-connectstring=ndb-mgmd-0.ndb-mgmd.paper5.svc.cluster.local:1186
+      - --nodaemon
+      - --ndb-nodeid=0
+      image: mysql/mysql-cluster:8.0
+      imagePullPolicy: IfNotPresent
+      name: ndb-data
+      resources:
+        limits:
+          cpu: 500m
+          memory: 900Mi
+        requests:
+          cpu: 250m
+          memory: 600Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/lib/mysql-cluster
+        name: data-storage
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-56vw5
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostname: ndb-data-1
+    nodeName: iaha-ndb-worker
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    subdomain: ndb-data
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: data-storage
+      persistentVolumeClaim:
+        claimName: data-storage-ndb-data-1
+    - name: kube-api-access-56vw5
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-04-17T22:38:16Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-04-17T22:38:22Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-04-17T22:38:22Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-04-17T22:38:16Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://835d99aee53bbe0596843a64a82b302983ddb39026875e8f787ac1f2589bd164
+      image: docker.io/mysql/mysql-cluster:8.0
+      imageID: docker.io/library/import-2026-04-17@sha256:dd36f6237384ea8e6aee9e386043f9205b5487b574a2580d59a955e4cae84f9d
+      lastState:
+        terminated:
+          containerID: containerd://65194ce53d20915caf279377d9f514a4844c8c8293fa81c291e7bc52b72035cf
+          exitCode: 1
+          finishedAt: "2026-04-17T22:38:21Z"
+          reason: Error
+          startedAt: "2026-04-17T22:38:17Z"
+      name: ndb-data
+      ready: true
+      restartCount: 1
+      started: true
+      state:
+        running:
+          startedAt: "2026-04-17T22:38:22Z"
+    hostIP: 172.18.0.2
+    phase: Running
+    podIP: 10.244.3.7
+    podIPs:
+    - ip: 10.244.3.7
+    qosClass: Burstable
+    startTime: "2026-04-17T22:38:16Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-04-17T21:31:06Z"
+    generateName: ndb-mgmd-
+    labels:
+      app: ndb-mgmd
+      controller-revision-hash: ndb-mgmd-56648bb854
+      statefulset.kubernetes.io/pod-name: ndb-mgmd-0
+    name: ndb-mgmd-0
+    namespace: paper5
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: StatefulSet
+      name: ndb-mgmd
+      uid: e61d045c-17f3-4b2b-9444-567eb19282a1
+    resourceVersion: "4776"
+    uid: 962c9f25-991b-4501-845e-8067e067f56a
+  spec:
+    containers:
+    - command:
+      - ndb_mgmd
+      - --config-file=/etc/mysql-cluster/config.ini
+      - --nodaemon
+      - --ndb-nodeid=1
+      - --config-cache=false
+      image: mysql/mysql-cluster:8.0
+      imagePullPolicy: IfNotPresent
+      name: ndb-mgmd
+      ports:
+      - containerPort: 1186
+        protocol: TCP
+      resources:
+        limits:
+          cpu: 500m
+          memory: 256Mi
+        requests:
+          cpu: 250m
+          memory: 128Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /etc/mysql-cluster
+        name: ndb-config
+      - mountPath: /var/lib/mysql-cluster
+        name: mgmd-data
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-8tq4v
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostname: ndb-mgmd-0
+    initContainers:
+    - command:
+      - sh
+      - -c
+      - |
+        until nslookup ndb-data-0.ndb-data.paper5.svc.cluster.local; do
+          echo "waiting ndb-data-0..."; sleep 5
+        done
+        until nslookup ndb-data-1.ndb-data.paper5.svc.cluster.local; do
+          echo "waiting ndb-data-1..."; sleep 5
+        done
+        echo "DNS OK"
+      image: busybox
+      imagePullPolicy: Always
+      name: wait-dns
+      resources: {}
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-8tq4v
+        readOnly: true
+    nodeName: iaha-ndb-worker3
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    subdomain: ndb-mgmd
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: mgmd-data
+      persistentVolumeClaim:
+        claimName: mgmd-data-ndb-mgmd-0
+    - configMap:
+        defaultMode: 420
+        name: ndb-config
+      name: ndb-config
+    - name: kube-api-access-8tq4v
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-04-17T22:10:07Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-04-17T22:10:10Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-04-17T22:10:10Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-04-17T21:31:14Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://34419fa7892f0903b12310c036563101fbb90a50056ef1d8210f4293cd46150b
+      image: docker.io/mysql/mysql-cluster:8.0
+      imageID: docker.io/library/import-2026-04-17@sha256:dd36f6237384ea8e6aee9e386043f9205b5487b574a2580d59a955e4cae84f9d
+      lastState:
+        terminated:
+          containerID: containerd://0b1209fd678f41a21effa51cdb9a30e263274aa6022ad89219a400d3a95db0f4
+          exitCode: 1
+          finishedAt: "2026-04-17T22:10:09Z"
+          reason: Error
+          startedAt: "2026-04-17T22:10:08Z"
+      name: ndb-mgmd
+      ready: true
+      restartCount: 1
+      started: true
+      state:
+        running:
+          startedAt: "2026-04-17T22:10:10Z"
+    hostIP: 172.18.0.3
+    initContainerStatuses:
+    - containerID: containerd://fa1fb55193510eea8866e94036450a6195c8305c755acef3af13abf07bf8e2bf
+      image: docker.io/library/busybox:latest
+      imageID: docker.io/library/busybox@sha256:1487d0af5f52b4ba31c7e465126ee2123fe3f2305d638e7827681e7cf6c83d5e
+      lastState: {}
+      name: wait-dns
+      ready: true
+      restartCount: 0
+      state:
+        terminated:
+          containerID: containerd://fa1fb55193510eea8866e94036450a6195c8305c755acef3af13abf07bf8e2bf
+          exitCode: 0
+          finishedAt: "2026-04-17T22:10:03Z"
+          reason: Completed
+          startedAt: "2026-04-17T21:32:03Z"
+    phase: Running
+    podIP: 10.244.1.3
+    podIPs:
+    - ip: 10.244.1.3
+    qosClass: Burstable
+    startTime: "2026-04-17T21:31:14Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2026-04-17T22:26:21Z"
+    generateName: ndb-mysql-
+    labels:
+      app: ndb-mysql
+      controller-revision-hash: ndb-mysql-798b677984
+      statefulset.kubernetes.io/pod-name: ndb-mysql-0
+    name: ndb-mysql-0
+    namespace: paper5
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: StatefulSet
+      name: ndb-mysql
+      uid: 4273fdfd-6013-448a-9c80-ec901b7e8481
+    resourceVersion: "6572"
+    uid: fb142aa2-ef0b-420f-8e91-f129e13d88a6
+  spec:
+    containers:
+    - command:
+      - mysqld
+      - --ndbcluster
+      - --ndb-connectstring=ndb-mgmd-0.ndb-mgmd.paper5.svc.cluster.local:1186
+      - --user=mysql
+      - --default-storage-engine=ndbcluster
+      - --datadir=/var/lib/mysql
+      env:
+      - name: MYSQL_ROOT_PASSWORD
+        value: paper5root
+      image: mysql/mysql-cluster:8.0
+      imagePullPolicy: IfNotPresent
+      name: ndb-mysql
+      ports:
+      - containerPort: 3306
+        protocol: TCP
+      resources:
+        limits:
+          cpu: 500m
+          memory: 768Mi
+        requests:
+          cpu: 250m
+          memory: 512Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/lib/mysql
+        name: mysql-data
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-jdptb
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostname: ndb-mysql-0
+    initContainers:
+    - command:
+      - bash
+      - -c
+      - |
+        if [ ! -d "/var/lib/mysql/mysql" ]; then
+          echo "Initializing MySQL data directory..."
+          mysqld --initialize-insecure \
+            --user=mysql \
+            --datadir=/var/lib/mysql
+          echo "Initialization complete"
+        else
+          echo "Data directory already initialized"
+        fi
+      env:
+      - name: MYSQL_ROOT_PASSWORD
+        value: paper5root
+      image: mysql/mysql-cluster:8.0
+      imagePullPolicy: IfNotPresent
+      name: init-mysql
+      resources:
+        limits:
+          cpu: 500m
+          memory: 768Mi
+        requests:
+          cpu: 250m
+          memory: 512Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/lib/mysql
+        name: mysql-data
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-jdptb
+        readOnly: true
+    nodeName: iaha-ndb-worker3
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    subdomain: ndb-mysql
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: mysql-data
+      persistentVolumeClaim:
+        claimName: mysql-data-ndb-mysql-0
+    - name: kube-api-access-jdptb
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2026-04-17T22:27:00Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2026-04-17T22:27:01Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2026-04-17T22:27:01Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2026-04-17T22:26:26Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: containerd://69f3b0c43c90147fa29e9e5f7d3ea418fa17a6c67f2317465b9004743805b3c0
+      image: docker.io/mysql/mysql-cluster:8.0
+      imageID: docker.io/library/import-2026-04-17@sha256:dd36f6237384ea8e6aee9e386043f9205b5487b574a2580d59a955e4cae84f9d
+      lastState: {}
+      name: ndb-mysql
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2026-04-17T22:27:00Z"
+    hostIP: 172.18.0.3
+    initContainerStatuses:
+    - containerID: containerd://f5567bf261d6247af3d5e676e50a28de9a036e676e54dedbbf9de2fff74c6891
+      image: docker.io/mysql/mysql-cluster:8.0
+      imageID: docker.io/library/import-2026-04-17@sha256:dd36f6237384ea8e6aee9e386043f9205b5487b574a2580d59a955e4cae84f9d
+      lastState: {}
+      name: init-mysql
+      ready: true
+      restartCount: 0
+      state:
+        terminated:
+          containerID: containerd://f5567bf261d6247af3d5e676e50a28de9a036e676e54dedbbf9de2fff74c6891
+          exitCode: 0
+          finishedAt: "2026-04-17T22:26:59Z"
+          reason: Completed
+          startedAt: "2026-04-17T22:26:27Z"
+    phase: Running
+    podIP: 10.244.1.8
+    podIPs:
+    - ip: 10.244.1.8
+    qosClass: Burstable
+    startTime: "2026-04-17T22:26:26Z"
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"ndb-data","namespace":"paper5"},"spec":{"clusterIP":"None","ports":[{"name":"ndb","port":2202}],"publishNotReadyAddresses":true,"selector":{"app":"ndb-data"}}}
+    creationTimestamp: "2026-04-17T21:31:06Z"
+    name: ndb-data
+    namespace: paper5
+    resourceVersion: "869"
+    uid: 35f72feb-a9d0-4bd0-b9ca-7953ba57356f
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: ndb
+      port: 2202
+      protocol: TCP
+      targetPort: 2202
+    publishNotReadyAddresses: true
+    selector:
+      app: ndb-data
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"ndb-mgmd","namespace":"paper5"},"spec":{"clusterIP":"None","ports":[{"name":"mgmd","port":1186}],"publishNotReadyAddresses":true,"selector":{"app":"ndb-mgmd"}}}
+    creationTimestamp: "2026-04-17T21:31:06Z"
+    name: ndb-mgmd
+    namespace: paper5
+    resourceVersion: "866"
+    uid: e551d172-21e7-4242-91da-d874211a6b63
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: mgmd
+      port: 1186
+      protocol: TCP
+      targetPort: 1186
+    publishNotReadyAddresses: true
+    selector:
+      app: ndb-mgmd
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"ndb-mysql","namespace":"paper5"},"spec":{"ports":[{"name":"mysql","port":3306}],"selector":{"app":"ndb-mysql"},"type":"ClusterIP"}}
+    creationTimestamp: "2026-04-17T22:19:08Z"
+    name: ndb-mysql
+    namespace: paper5
+    resourceVersion: "5637"
+    uid: bcdfa899-a20d-4f4d-84da-a90676e9cc6f
+  spec:
+    clusterIP: 10.96.240.213
+    clusterIPs:
+    - 10.96.240.213
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: mysql
+      port: 3306
+      protocol: TCP
+      targetPort: 3306
+    selector:
+      app: ndb-mysql
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: apps/v1
+  kind: StatefulSet
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"StatefulSet","metadata":{"annotations":{},"name":"ndb-data","namespace":"paper5"},"spec":{"replicas":2,"selector":{"matchLabels":{"app":"ndb-data"}},"serviceName":"ndb-data","template":{"metadata":{"labels":{"app":"ndb-data"}},"spec":{"containers":[{"command":["ndbd","--ndb-connectstring=ndb-mgmd-0.ndb-mgmd.paper5.svc.cluster.local:1186","--nodaemon","--ndb-nodeid=0"],"image":"mysql/mysql-cluster:8.0","name":"ndb-data","resources":{"limits":{"cpu":"500m","memory":"900Mi"},"requests":{"cpu":"250m","memory":"600Mi"}},"volumeMounts":[{"mountPath":"/var/lib/mysql-cluster","name":"data-storage"}]}]}},"volumeClaimTemplates":[{"metadata":{"name":"data-storage"},"spec":{"accessModes":["ReadWriteOnce"],"resources":{"requests":{"storage":"1Gi"}}}}]}}
+    creationTimestamp: "2026-04-17T22:38:03Z"
+    generation: 1
+    name: ndb-data
+    namespace: paper5
+    resourceVersion: "7868"
+    uid: 5fef8426-7769-4468-af0f-bf679c16d740
+  spec:
+    persistentVolumeClaimRetentionPolicy:
+      whenDeleted: Retain
+      whenScaled: Retain
+    podManagementPolicy: OrderedReady
+    replicas: 2
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: ndb-data
+    serviceName: ndb-data
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: ndb-data
+      spec:
+        containers:
+        - command:
+          - ndbd
+          - --ndb-connectstring=ndb-mgmd-0.ndb-mgmd.paper5.svc.cluster.local:1186
+          - --nodaemon
+          - --ndb-nodeid=0
+          image: mysql/mysql-cluster:8.0
+          imagePullPolicy: IfNotPresent
+          name: ndb-data
+          resources:
+            limits:
+              cpu: 500m
+              memory: 900Mi
+            requests:
+              cpu: 250m
+              memory: 600Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /var/lib/mysql-cluster
+            name: data-storage
+        dnsPolicy: ClusterFirst
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+    updateStrategy:
+      rollingUpdate:
+        partition: 0
+      type: RollingUpdate
+    volumeClaimTemplates:
+    - apiVersion: v1
+      kind: PersistentVolumeClaim
+      metadata:
+        creationTimestamp: null
+        name: data-storage
+      spec:
+        accessModes:
+        - ReadWriteOnce
+        resources:
+          requests:
+            storage: 1Gi
+        volumeMode: Filesystem
+      status:
+        phase: Pending
+  status:
+    availableReplicas: 2
+    collisionCount: 0
+    currentReplicas: 2
+    currentRevision: ndb-data-86bdf68c56
+    observedGeneration: 1
+    readyReplicas: 2
+    replicas: 2
+    updateRevision: ndb-data-86bdf68c56
+    updatedReplicas: 2
+- apiVersion: apps/v1
+  kind: StatefulSet
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"StatefulSet","metadata":{"annotations":{},"name":"ndb-mgmd","namespace":"paper5"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"ndb-mgmd"}},"serviceName":"ndb-mgmd","template":{"metadata":{"labels":{"app":"ndb-mgmd"}},"spec":{"containers":[{"command":["ndb_mgmd","--config-file=/etc/mysql-cluster/config.ini","--nodaemon","--ndb-nodeid=1","--config-cache=false"],"image":"mysql/mysql-cluster:8.0","name":"ndb-mgmd","ports":[{"containerPort":1186}],"resources":{"limits":{"cpu":"500m","memory":"256Mi"},"requests":{"cpu":"250m","memory":"128Mi"}},"volumeMounts":[{"mountPath":"/etc/mysql-cluster","name":"ndb-config"},{"mountPath":"/var/lib/mysql-cluster","name":"mgmd-data"}]}],"initContainers":[{"command":["sh","-c","until nslookup ndb-data-0.ndb-data.paper5.svc.cluster.local; do\n  echo \"waiting ndb-data-0...\"; sleep 5\ndone\nuntil nslookup ndb-data-1.ndb-data.paper5.svc.cluster.local; do\n  echo \"waiting ndb-data-1...\"; sleep 5\ndone\necho \"DNS OK\"\n"],"image":"busybox","name":"wait-dns"}],"volumes":[{"configMap":{"name":"ndb-config"},"name":"ndb-config"}]}},"volumeClaimTemplates":[{"metadata":{"name":"mgmd-data"},"spec":{"accessModes":["ReadWriteOnce"],"resources":{"requests":{"storage":"1Gi"}}}}]}}
+    creationTimestamp: "2026-04-17T21:31:06Z"
+    generation: 1
+    name: ndb-mgmd
+    namespace: paper5
+    resourceVersion: "4778"
+    uid: e61d045c-17f3-4b2b-9444-567eb19282a1
+  spec:
+    persistentVolumeClaimRetentionPolicy:
+      whenDeleted: Retain
+      whenScaled: Retain
+    podManagementPolicy: OrderedReady
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: ndb-mgmd
+    serviceName: ndb-mgmd
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: ndb-mgmd
+      spec:
+        containers:
+        - command:
+          - ndb_mgmd
+          - --config-file=/etc/mysql-cluster/config.ini
+          - --nodaemon
+          - --ndb-nodeid=1
+          - --config-cache=false
+          image: mysql/mysql-cluster:8.0
+          imagePullPolicy: IfNotPresent
+          name: ndb-mgmd
+          ports:
+          - containerPort: 1186
+            protocol: TCP
+          resources:
+            limits:
+              cpu: 500m
+              memory: 256Mi
+            requests:
+              cpu: 250m
+              memory: 128Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /etc/mysql-cluster
+            name: ndb-config
+          - mountPath: /var/lib/mysql-cluster
+            name: mgmd-data
+        dnsPolicy: ClusterFirst
+        initContainers:
+        - command:
+          - sh
+          - -c
+          - |
+            until nslookup ndb-data-0.ndb-data.paper5.svc.cluster.local; do
+              echo "waiting ndb-data-0..."; sleep 5
+            done
+            until nslookup ndb-data-1.ndb-data.paper5.svc.cluster.local; do
+              echo "waiting ndb-data-1..."; sleep 5
+            done
+            echo "DNS OK"
+          image: busybox
+          imagePullPolicy: Always
+          name: wait-dns
+          resources: {}
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+        volumes:
+        - configMap:
+            defaultMode: 420
+            name: ndb-config
+          name: ndb-config
+    updateStrategy:
+      rollingUpdate:
+        partition: 0
+      type: RollingUpdate
+    volumeClaimTemplates:
+    - apiVersion: v1
+      kind: PersistentVolumeClaim
+      metadata:
+        creationTimestamp: null
+        name: mgmd-data
+      spec:
+        accessModes:
+        - ReadWriteOnce
+        resources:
+          requests:
+            storage: 1Gi
+        volumeMode: Filesystem
+      status:
+        phase: Pending
+  status:
+    availableReplicas: 1
+    collisionCount: 0
+    currentReplicas: 1
+    currentRevision: ndb-mgmd-56648bb854
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updateRevision: ndb-mgmd-56648bb854
+    updatedReplicas: 1
+- apiVersion: apps/v1
+  kind: StatefulSet
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"apps/v1","kind":"StatefulSet","metadata":{"annotations":{},"name":"ndb-mysql","namespace":"paper5"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"ndb-mysql"}},"serviceName":"ndb-mysql","template":{"metadata":{"labels":{"app":"ndb-mysql"}},"spec":{"containers":[{"command":["mysqld","--ndbcluster","--ndb-connectstring=ndb-mgmd-0.ndb-mgmd.paper5.svc.cluster.local:1186","--user=mysql","--default-storage-engine=ndbcluster","--datadir=/var/lib/mysql"],"env":[{"name":"MYSQL_ROOT_PASSWORD","value":"paper5root"}],"image":"mysql/mysql-cluster:8.0","name":"ndb-mysql","ports":[{"containerPort":3306}],"resources":{"limits":{"cpu":"500m","memory":"768Mi"},"requests":{"cpu":"250m","memory":"512Mi"}},"volumeMounts":[{"mountPath":"/var/lib/mysql","name":"mysql-data"}]}],"initContainers":[{"command":["bash","-c","if [ ! -d \"/var/lib/mysql/mysql\" ]; then\n  echo \"Initializing MySQL data directory...\"\n  mysqld --initialize-insecure \\\n    --user=mysql \\\n    --datadir=/var/lib/mysql\n  echo \"Initialization complete\"\nelse\n  echo \"Data directory already initialized\"\nfi\n"],"env":[{"name":"MYSQL_ROOT_PASSWORD","value":"paper5root"}],"image":"mysql/mysql-cluster:8.0","name":"init-mysql","resources":{"limits":{"cpu":"500m","memory":"768Mi"},"requests":{"cpu":"250m","memory":"512Mi"}},"volumeMounts":[{"mountPath":"/var/lib/mysql","name":"mysql-data"}]}]}},"volumeClaimTemplates":[{"metadata":{"name":"mysql-data"},"spec":{"accessModes":["ReadWriteOnce"],"resources":{"requests":{"storage":"2Gi"}}}}]}}
+    creationTimestamp: "2026-04-17T22:26:21Z"
+    generation: 1
+    name: ndb-mysql
+    namespace: paper5
+    resourceVersion: "6575"
+    uid: 4273fdfd-6013-448a-9c80-ec901b7e8481
+  spec:
+    persistentVolumeClaimRetentionPolicy:
+      whenDeleted: Retain
+      whenScaled: Retain
+    podManagementPolicy: OrderedReady
+    replicas: 1
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        app: ndb-mysql
+    serviceName: ndb-mysql
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          app: ndb-mysql
+      spec:
+        containers:
+        - command:
+          - mysqld
+          - --ndbcluster
+          - --ndb-connectstring=ndb-mgmd-0.ndb-mgmd.paper5.svc.cluster.local:1186
+          - --user=mysql
+          - --default-storage-engine=ndbcluster
+          - --datadir=/var/lib/mysql
+          env:
+          - name: MYSQL_ROOT_PASSWORD
+            value: paper5root
+          image: mysql/mysql-cluster:8.0
+          imagePullPolicy: IfNotPresent
+          name: ndb-mysql
+          ports:
+          - containerPort: 3306
+            protocol: TCP
+          resources:
+            limits:
+              cpu: 500m
+              memory: 768Mi
+            requests:
+              cpu: 250m
+              memory: 512Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /var/lib/mysql
+            name: mysql-data
+        dnsPolicy: ClusterFirst
+        initContainers:
+        - command:
+          - bash
+          - -c
+          - |
+            if [ ! -d "/var/lib/mysql/mysql" ]; then
+              echo "Initializing MySQL data directory..."
+              mysqld --initialize-insecure \
+                --user=mysql \
+                --datadir=/var/lib/mysql
+              echo "Initialization complete"
+            else
+              echo "Data directory already initialized"
+            fi
+          env:
+          - name: MYSQL_ROOT_PASSWORD
+            value: paper5root
+          image: mysql/mysql-cluster:8.0
+          imagePullPolicy: IfNotPresent
+          name: init-mysql
+          resources:
+            limits:
+              cpu: 500m
+              memory: 768Mi
+            requests:
+              cpu: 250m
+              memory: 512Mi
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /var/lib/mysql
+            name: mysql-data
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        terminationGracePeriodSeconds: 30
+    updateStrategy:
+      rollingUpdate:
+        partition: 0
+      type: RollingUpdate
+    volumeClaimTemplates:
+    - apiVersion: v1
+      kind: PersistentVolumeClaim
+      metadata:
+        creationTimestamp: null
+        name: mysql-data
+      spec:
+        accessModes:
+        - ReadWriteOnce
+        resources:
+          requests:
+            storage: 2Gi
+        volumeMode: Filesystem
+      status:
+        phase: Pending
+  status:
+    availableReplicas: 1
+    collisionCount: 0
+    currentReplicas: 1
+    currentRevision: ndb-mysql-798b677984
+    observedGeneration: 1
+    readyReplicas: 1
+    replicas: 1
+    updateRevision: ndb-mysql-798b677984
+    updatedReplicas: 1
+kind: List
+metadata:
+  resourceVersion: ""
